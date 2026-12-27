@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Navbar from './Navbar.jsx';
 import Tracker from './Tracker.jsx';
 import AuthForm from './AuthForm.jsx';
+import PostJob from './PostJob.jsx';
 
 const API = 'http://localhost:5000';
 
@@ -27,6 +28,9 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [applications, setApplications] = useState([]);
   const [token, setToken] = useState(localStorage.getItem('token'));
+    // The token says whether you're a student or a recruiter
+  const role = token ? JSON.parse(atob(token.split('.')[1])).role : null;
+
 
   // Load the jobs when the page opens
   useEffect(() => {
@@ -73,6 +77,10 @@ export default function App() {
     <main>
       <Navbar />
       <AuthForm onAuthChange={setToken} />
+            {role === 'recruiter' && (
+        <PostJob token={token} onPosted={(job) => setJobs([...jobs, job])} />
+      )}
+      
       <h2 id="jobs">Jobs and Internships</h2>
 
       <input

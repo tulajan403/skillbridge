@@ -114,6 +114,29 @@ app.post('/applications', requireLogin, async (req, res) => {
   }
 });
 
+// Post a new job (recruiters only)
+app.post('/jobs', requireLogin, async (req, res) => {
+  if (req.user.role !== 'recruiter') {
+    return res.status(403).json({ error: 'Only recruiters can post jobs' });
+  }
+
+  const { title, company } = req.body;
+  if (!title || !company) {
+    return res.status(400).json({ error: 'Enter a title and company' });
+  }
+
+  try {
+    const result = await db.query(
+      'INSERT INTO jobs (title, company) VALUES ($1, $2) RETURNING *',
+      [title, company]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.log(error.message);
+    res.status(500).json({ error: 'Could not post the job' });
+  }
+});
+
 app.listen(5000, () => {
   console.log('Server running on http://localhost:5000');
 });
