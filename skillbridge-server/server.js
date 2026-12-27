@@ -120,15 +120,15 @@ app.post('/jobs', requireLogin, async (req, res) => {
     return res.status(403).json({ error: 'Only recruiters can post jobs' });
   }
 
-  const { title, company } = req.body;
+  const { title, company, type, location } = req.body;
   if (!title || !company) {
     return res.status(400).json({ error: 'Enter a title and company' });
   }
 
   try {
     const result = await db.query(
-      'INSERT INTO jobs (title, company) VALUES ($1, $2) RETURNING *',
-      [title, company]
+      'INSERT INTO jobs (title, company, type, location) VALUES ($1, $2, $3, $4) RETURNING *',
+      [title, company, type || 'Internship', location || 'Remote']
     );
     res.status(201).json(result.rows[0]);
   } catch (error) {

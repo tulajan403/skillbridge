@@ -3,6 +3,8 @@ import { useState } from 'react';
 export default function PostJob({ token, onPosted }) {
   const [title, setTitle] = useState('');
   const [company, setCompany] = useState('');
+  const [type, setType] = useState('Internship');
+  const [location, setLocation] = useState('Remote');
   const [message, setMessage] = useState('');
 
   async function handleSubmit(e) {
@@ -13,7 +15,8 @@ export default function PostJob({ token, onPosted }) {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ title, company }),
+      body: JSON.stringify({ title, company, title, location }),
+
     });
     const data = await response.json();
 
@@ -31,6 +34,16 @@ export default function PostJob({ token, onPosted }) {
       <form onSubmit={handleSubmit}>
         <input placeholder="Job title" value={title} onChange={(e) => setTitle(e.target.value)} />
         <input placeholder="Company" value={company} onChange={(e) => setCompany(e.target.value)} />
+
+        <select value={type} onChange={(e) => setType(e.target.value)}>
+          <option>Internship</option>
+          <option>Full-time</option>
+        </select>
+        <select value={location} onChange={(e) => setLocation(e.target.value)}>
+          <option>Remote</option>
+          <option>On-site</option>
+        </select>
+        
         <button type="submit">Post job</button>
       </form>
       <p>{message}</p>
