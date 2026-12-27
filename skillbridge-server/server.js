@@ -136,6 +136,48 @@ app.post('/jobs', requireLogin, async (req, res) => {
     res.status(500).json({ error: 'Could not post the job' });
   }
 });
+const multer = require('multer');
+
+// Accept only PDFs up to 2 MB, saved in the uploads folder
+const upload = multer({
+  dest: 'uploads/',
+  limits: { fileSize: 2 * 1024 * 1024 },
+  fileFilter: (req, file, done) => done(null, file.mimetype === 'application/pdf'),
+});
+
+// Show my profile
+app.get('/profile', requireLogin, async (req, res) => {
+  try {
+    const result = await db.query(
+      'SELECT name, email, college, skills, resume_file FROM users WHERE id = $1',
+      [req.user.id]
+    );
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.log(error.message);
+    res.status(500).json({ error: 'Could not load profile' });
+  }
+});
+
+// Update my profile
+app.put('/profile', requireLogin, upload.single('resume'), async (req, res) => {
+  const { college, skills } = req.body;
+  const file = req.file ? req.file.filename : null;
+
+  try {
+    await db.query(
+      `UPDATE users
+       SET college = $1, skills = $2, resume_file = COALESCE($3, resume_file)
+       WHERE id = $4`,
+      [college, skills, file, req.user.id]
+    );
+    res.json({ message: 'Profile saved', resumeUploaded: Boolean(file) });
+  } catch (error) {
+    console.log(error.message);
+    res.status(500).json({ error: 'Could not save profile' });
+  }
+});
+
 
 app.listen(5000, () => {
   console.log('Server running on http://localhost:5000');

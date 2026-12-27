@@ -3,6 +3,7 @@ import Navbar from './Navbar.jsx';
 import Tracker from './Tracker.jsx';
 import AuthForm from './AuthForm.jsx';
 import PostJob from './PostJob.jsx';
+import Profile from './Profile.jsx';
 
 const API = 'http://localhost:5000';
 
@@ -81,6 +82,7 @@ export default function App() {
         <PostJob token={token} onPosted={(job) => setJobs([...jobs, job])} />
       )}
       
+      {token && <Profile key={token} token={token} />}
       <h2 id="jobs">Jobs and Internships</h2>
 
       <input
