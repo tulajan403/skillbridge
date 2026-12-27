@@ -4,6 +4,8 @@ import Tracker from './Tracker.jsx';
 import AuthForm from './AuthForm.jsx';
 import PostJob from './PostJob.jsx';
 import Profile from './Profile.jsx';
+import Admin from './Admin.jsx';
+
 
 const API = 'http://localhost:5000';
 const PER_PAGE = 3;
@@ -96,6 +98,8 @@ export default function App() {
     <main>
       <Navbar />
       <AuthForm onAuthChange={setToken} />
+      {role === 'admin' && <Admin token={token} />}
+
       {role === 'recruiter' && (
         <PostJob token={token} onPosted={(job) => setJobs([...jobs, job])} />
       )}

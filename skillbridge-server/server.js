@@ -32,7 +32,8 @@ app.post('/register', async (req, res) => {
     const hash = await bcrypt.hash(password, 10); // scramble the password
     await db.query(
       'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)',
-      [name, email.toLowerCase(), hash, role || 'student']
+            [name, email.toLowerCase(), hash, role === 'recruiter' ? 'recruiter' : 'student']
+
     );
     res.status(201).json({ message: 'Account created. You can log in now.' });
   } catch (error) {
@@ -178,6 +179,24 @@ app.put('/profile', requireLogin, upload.single('resume'), async (req, res) => {
   }
 });
 
+// Totals for the admin dashboard
+app.get('/admin/stats', requireLogin, async (req, res) => {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Admins only' });
+  }
+  try {
+    const result = await db.query(`
+      SELECT
+        (SELECT COUNT(*) FROM users)::int AS users,
+        (SELECT COUNT(*) FROM jobs)::int AS jobs,
+        (SELECT COUNT(*) FROM applications)::int AS applications
+    `);
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.log(error.message);
+    res.status(500).json({ error: 'Could not load stats' });
+  }
+});
 
 app.listen(5000, () => {
   console.log('Server running on http://localhost:5000');
