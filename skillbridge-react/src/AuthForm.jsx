@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API } from './config.js';
 
 export default function AuthForm({ onAuthChange }) {
   const [isRegister, setIsRegister] = useState(false);
@@ -12,7 +13,7 @@ export default function AuthForm({ onAuthChange }) {
   async function handleSubmit(e) {
     e.preventDefault();
     try {
-      const response = await fetch(`http://localhost:5000/${isRegister ? 'register' : 'login'}`, {
+      const response = await fetch(`${API}/${isRegister ? 'register' : 'login'}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

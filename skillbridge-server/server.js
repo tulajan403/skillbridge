@@ -8,7 +8,7 @@ const app = express();
 app.use(cors());
 app.use(express.json()); // lets the server read data sent to it
 
-const db = new Pool();
+const db = new Pool({ connectionString: process.env.DATABASE_URL });
 
 app.get('/jobs', async (req, res) => {
   try {
@@ -198,7 +198,7 @@ app.get('/admin/stats', requireLogin, async (req, res) => {
   }
 });
 
-app.listen(5000, () => {
+app.listen(process.env.PORT || 5000, () => {
   console.log('Server running on http://localhost:5000');
 });
 

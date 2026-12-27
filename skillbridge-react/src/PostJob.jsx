@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API } from './config.js';
 
 export default function PostJob({ token, onPosted }) {
   const [title, setTitle] = useState('');
@@ -9,7 +10,7 @@ export default function PostJob({ token, onPosted }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const response = await fetch('http://localhost:5000/jobs', {
+    const response = await fetch(`${API}/jobs`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -43,7 +44,7 @@ export default function PostJob({ token, onPosted }) {
           <option>Remote</option>
           <option>On-site</option>
         </select>
-        
+
         <button type="submit">Post job</button>
       </form>
       <p>{message}</p>

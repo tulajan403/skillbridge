@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { API } from './config.js';
 
-const URL = 'http://localhost:5000/profile';
+const URL = `${API}/profile`;
 
 export default function Profile({ token }) {
   const [college, setCollege] = useState('');

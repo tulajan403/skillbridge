@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
+import { API } from './config.js';
 
 export default function Admin({ token }) {
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:5000/admin/stats', {
+    fetch(`${API}/admin/stats`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => (response.ok ? response.json() : null))

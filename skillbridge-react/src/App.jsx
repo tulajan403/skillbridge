@@ -5,9 +5,8 @@ import AuthForm from './AuthForm.jsx';
 import PostJob from './PostJob.jsx';
 import Profile from './Profile.jsx';
 import Admin from './Admin.jsx';
+import { API } from './config.js';
 
-
-const API = 'http://localhost:5000';
 const PER_PAGE = 3;
 
 function JobCard({ title, company, type, location, applied, onApply }) {
